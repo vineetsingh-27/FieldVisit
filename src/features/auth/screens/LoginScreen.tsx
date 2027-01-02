@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { validateEmail, validatePassword } from '../validation';
+import { useAuth } from '../AuthContext';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
@@ -17,6 +18,8 @@ const LoginScreen = () => {
 
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+
+  const {signIn} = useAuth();
 
   const validateAndSignIn = () => {
     const newEmailError = validateEmail(email);
@@ -28,10 +31,12 @@ const LoginScreen = () => {
     if (newEmailError || newPasswordError) {
       return;
     }
+    signIn();
   };
 
   return (
     <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" />
       <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <ScrollView
           contentContainerStyle={styles.content}
