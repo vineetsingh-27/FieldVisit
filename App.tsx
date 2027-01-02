@@ -1,10 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import RootNavigator from './src/navigation/RootNavigator'
+import { AuthProvider } from './src/features/auth/AuthContext'
 
 const App = () => {
   return (
-    <RootNavigator/>
+    <AuthProvider>
+      <RootNavigator/>
+    </AuthProvider>
   )
 }
 
